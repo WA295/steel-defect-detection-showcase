@@ -5,168 +5,135 @@
 <style>
   @page { size: A4; margin: 0; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:"Noto Sans CJK SC","Noto Sans CJK TC",sans-serif; color:#1a1a1a; }
-  .page { width:210mm; height:297mm; padding:15mm 15mm 12mm; position:relative;
+  body { font-family:"Noto Serif CJK SC","Noto Serif CJK TC",serif; color:#222; }
+
+  .page { width:210mm; height:297mm; padding:24mm 24mm 18mm; position:relative;
           page-break-after:always; overflow:hidden; }
   .page:last-child { page-break-after:auto; }
 
-  .kicker { font-size:7.9pt; color:#7a6a3a; }
-  h1 { font-size:22pt; font-weight:700; line-height:1.22; margin-top:2.6mm; letter-spacing:-.01em; }
-  .lede { font-size:9.6pt; color:#3d3d3d; line-height:1.6; margin-top:3mm; }
-  .lede strong { font-weight:700; color:#111; }
+  .title { font-family:"Noto Sans CJK SC",sans-serif; font-size:19pt; font-weight:700;
+           text-align:center; line-height:1.4; letter-spacing:.02em; }
+  .subtitle { font-size:9.5pt; text-align:center; color:#555; margin-top:4mm; line-height:1.7; }
 
-  .stats { display:flex; margin-top:4.4mm; border-top:1.2px solid #1a1a1a; border-bottom:1.2px solid #1a1a1a; }
-  .stat { flex:1; padding:3mm 2.6mm; border-right:1px solid #dcdcdc; }
-  .stat:last-child { border-right:none; }
-  .stat b { display:block; font-size:15pt; font-weight:700; }
-  .stat span { display:block; font-size:7.2pt; color:#666; margin-top:1mm; }
+  h2 { font-family:"Noto Sans CJK SC",sans-serif; font-size:11.5pt; font-weight:700; margin:8mm 0 3mm; }
+  h3 { font-family:"Noto Sans CJK SC",sans-serif; font-size:10pt; font-weight:700; margin:5mm 0 2mm; }
+  p { font-size:10.2pt; line-height:1.82; text-indent:2em; text-align:justify; }
+  p.noindent { text-indent:0; }
 
-  h2 { font-size:9.4pt; font-weight:700; margin-bottom:2mm; padding-left:2.2mm; border-left:2.6px solid #1a1a1a; }
+  table { width:100%; border-collapse:collapse; margin:3mm 0; font-size:9.4pt; }
+  table.tri { border-top:1.1pt solid #222; border-bottom:1.1pt solid #222; }
+  table.tri td { padding:1.7mm 2.4mm; line-height:1.55; vertical-align:top; }
+  table.tri td.k { width:26mm; color:#555; }
+  table.grid { border:.6pt solid #aaa; }
+  table.grid th, table.grid td { border:.6pt solid #bbb; padding:1.25mm 2.2mm; line-height:1.45; }
+  table.grid th { background:#f2f2ef; font-family:"Noto Sans CJK SC",sans-serif; font-weight:700; }
 
-  .cols { display:flex; gap:6mm; margin-top:7mm; }
-  ul.tight { list-style:none; }
-  ul.tight li { font-size:8.6pt; line-height:1.72; padding-left:3.2mm; position:relative; color:#2a2a2a; margin-bottom:1.6mm; }
-  ul.tight li:before { content:"·"; position:absolute; left:.6mm; font-weight:700; }
-  .shot { width:100%; border:.8px solid #cfcfcf; display:block; }
-  .cap { font-size:7pt; color:#777; margin-top:1.2mm; line-height:1.45; }
+  figure { margin:3mm 0; text-align:center; }
+  figure img { max-width:100%; border:.5pt solid #ddd; }
+  figcaption { font-size:8.6pt; color:#555; margin-top:1.6mm; line-height:1.55; text-align:center; }
 
-  .dec { display:flex; gap:5mm; margin-top:9mm; }
-  .dec > div { flex:1; }
-  .dec h4 { font-size:8.6pt; font-weight:700; margin-bottom:1mm; }
-  .dec p { font-size:8.1pt; line-height:1.62; color:#333; }
+  ul { margin:2mm 0 2mm 6mm; }
+  li { font-size:10.1pt; line-height:1.78; }
 
-  .teams { display:flex; gap:6mm; margin-top:8mm; padding-top:4mm; border-top:.8px solid #dcdcdc; }
-  .teams > div { flex:1; }
-  .teams h3 { font-size:7.4pt; color:#777; font-weight:400; margin-bottom:1.2mm; }
-  .teams p { font-size:8.2pt; line-height:1.6; }
-
-  .linkbox { margin-top:8mm; border:1.1px solid #1a1a1a; padding:3.2mm 4mm; }
-  .linkbox .row { display:flex; font-size:8.4pt; line-height:2.05; }
-  .linkbox .k { width:21mm; color:#666; flex:none; }
-  .linkbox .v { flex:1; word-break:break-all; }
-  .mono { font-family:"DejaVu Sans Mono",monospace; font-size:7.9pt; font-weight:700; }
-
-  .foot { position:absolute; left:15mm; right:15mm; bottom:8mm; display:flex; justify-content:space-between;
-          font-size:7pt; color:#8a8a8a; border-top:.6px solid #dcdcdc; padding-top:1.8mm; }
-
-  .fig { border:.8px solid #d8d8d8; display:block; }
-  .limit { background:#f5f5f2; padding:3.2mm 3.6mm; margin-top:4.5mm; }
-  .limit h4 { font-size:8.6pt; font-weight:700; margin-bottom:1.2mm; }
-  .limit li { font-size:8pt; line-height:1.55; margin-left:4mm; }
+  .foot { position:absolute; left:24mm; right:24mm; bottom:10mm; font-size:8.4pt; color:#777;
+          display:flex; justify-content:space-between; }
+  .mono { font-family:"DejaVu Sans Mono",monospace; font-size:9pt; }
 </style>
 </head>
 <body>
 
-<!-- ============ 第 1 页 ============ -->
+<!-- ========== 第 1 页 ========== -->
 <div class="page">
-  <div class="kicker">第十八届东北大学大学生科普节 · “智启·锻造”科创实践双轨竞赛　校级一等奖（证书编号 CY2026462734）</div>
-  <h1>带钢表面缺陷实时检测与预警系统</h1>
-  <div class="lede">
-    把带钢表面缺陷的检测、分级、预警，装进一台<strong>没有独立显卡</strong>的工控机。
-    针对热轧带钢质检仍靠人工目检、漏检率高、判级尺度不一的问题，用 YOLOv8n 检测六类缺陷，
-    经 INT8 量化把模型压到 3.47 MB，在纯 CPU 上跑到端到端 22 帧，配套桌面端完成
-    “检测 → 分级 → 预警 → 报表”闭环。
+  <div class="title">带钢表面缺陷实时检测与预警系统</div>
+  <div class="subtitle">
+    项目说明<br>
+    第十八届东北大学大学生科普节 · “智启·锻造”科创实践双轨竞赛　校级一等奖
   </div>
 
-  <div class="stats">
-    <div class="stat"><b>75.99%</b><span>mAP50（NEU-DET 验证集）</span></div>
-    <div class="stat"><b>3.47 MB</b><span>INT8 模型（压缩 72.8%）</span></div>
-    <div class="stat"><b>22 fps</b><span>端到端（纯 CPU，含界面）</span></div>
-    <div class="stat"><b>1.31</b><span>量化精度损失（个百分点）</span></div>
-  </div>
+  <h2>一、项目概况</h2>
+  <p>带钢轧制完成后要供应给汽车、家电、管线等行业，表面质量直接影响产品等级与售价。目前多数钢厂的表面质检仍以人工目检为主，存在抽检覆盖不足、质检员疲劳漏检、不同人员判级尺度不一致等问题，检测节奏也难以跟上高速轧线。</p>
+  <p>本系统面向热轧带钢表面质检场景，以 YOLOv8n 为检测骨干，对龟裂、夹杂、斑块、麻点、氧化铁皮、划痕六类缺陷进行自动检测与定位；在检测结果之上，按缺陷危险度与检出面积综合评级，并通过滑动窗口统计实现趋势预警；整套系统封装为桌面程序，在无独立显卡的工控机上以 CPU 完成推理，形成从检测、分级、预警到报表输出的闭环。</p>
 
-  <div class="cols">
-    <div style="width:50%">
-      <h2>做了什么</h2>
-      <ul class="tight">
-        <li><b>六类缺陷检测</b>：龟裂、夹杂、斑块、麻点、氧化铁皮、划痕；NEU-DET 1800 张按 8:2 分层、固定种子训练</li>
-        <li><b>分级与预警</b>：等级 = 缺陷危险度 × 检出面积占比；30 帧滑窗 + 同类 5 秒冷却，高危单帧即报</li>
-        <li><b>纯 CPU 部署</b>：ONNX Runtime 统一推理出口，无显卡、无 CUDA 也能跑</li>
-        <li><b>可用的桌面端</b>：图片 / 视频 / 摄像头三种输入，检测框按等级着色，一键导出 CSV 报表</li>
-        <li><b>同口径对照</b>：传统方法 HOG+GLCM+LBP+SVM 73.33%，与深度模型用同一份划分评估</li>
-        <li><b>失败也留档</b>：剪枝减参 46.3% 但精度掉 4.57 分，按预案回退；x86 上 INT8 未提速，如实记录</li>
-      </ul>
-    </div>
-    <div style="width:50%">
-      <h2>桌面端实拍</h2>
-      <img class="shot" src="figures/06_gui_demo.png">
-      <div class="cap">同一帧内三级同现：左画面框色即等级（<span style="color:#c0392b">红 Ⅰ 级</span> / <span style="color:#d68910">橙 Ⅱ 级</span> / <span style="color:#b7950b">黄 Ⅲ 级</span>），右上是分级统计与检出明细，右下为预警日志与报表导出。</div>
-    </div>
-  </div>
+  <table class="tri">
+    <tr><td class="k">参赛赛事</td><td>第十八届东北大学大学生科普节 · “智启·锻造”科创实践双轨竞赛</td></tr>
+    <tr><td class="k">获奖情况</td><td>校级一等奖（证书编号 CY2026462734，2026 年 11 月）</td></tr>
+    <tr><td class="k">完成团队</td><td>王琦、李厅栋、鲁周柏、段佳睿、张子谦、杨晶湲　指导教师：宋克臣</td></tr>
+    <tr><td class="k">本次提交队伍</td><td>王琦（队长）、闫奕辰、王浦存　东北大学计算机科学与工程学院</td></tr>
+    <tr><td class="k">项目主页</td><td><span class="mono">https://github.com/WA295/steel-defect-detection-showcase</span></td></tr>
+  </table>
 
-  <div class="dec">
-    <div>
-      <h4>① ONNX 作为唯一推理出口</h4>
-      <p>训练用 PyTorch，部署只认 ONNX Runtime CPU。保证现场没有显卡、没有 CUDA 也能跑；导出前后逐框无损校验，确保“训练看到的”和“部署跑出来的”是同一个模型。</p>
-    </div>
-    <div>
-      <h4>② 固定种子 + 同口径对照</h4>
-      <p>8:2 分层划分、seed=42。传统方法与深度模型用<strong>同一份划分</strong>评估。增强消融三组显示强化增强反而破坏纹理（71.25 vs 默认 74.92），最终采用默认配置。</p>
-    </div>
-    <div>
-      <h4>③ 分级不看单帧，看趋势</h4>
-      <p>单帧无法区分偶发噪声与真实缺陷聚集。改为 30 帧滑窗统计同类频次，超过 10 次才判趋势异常；高危单帧即报。规则对齐 GB/T 14977 与 GB/T 711。</p>
-    </div>
-  </div>
+  <figure>
+    <img src="figures/06_gui_demo.png" style="width:148mm;">
+    <figcaption>图 1　系统运行界面。左侧检测画面中框色代表缺陷等级（红 Ⅰ 级、橙 Ⅱ 级、黄 Ⅲ 级）；右上方为分级统计与检出明细，右下方为预警日志与报表导出。</figcaption>
+  </figure>
 
-  <div class="teams">
-    <div>
-      <h3>过往项目完成团队</h3>
-      <p>王琦 · 李厅栋 · 鲁周柏 · 段佳睿 · 张子谦 · 杨晶湲<br>
-         <span style="color:#777">指导教师：宋克臣</span></p>
-    </div>
-    <div>
-      <h3>本次提交队伍（黑客松）</h3>
-      <p>王琦（队长）· 计算机科学与工程学院 · 计算机 2601<br>
-         闫奕辰 · 软件学院 · 计算机类 2603　｜　王浦存 · 计算机科学与工程学院 · 物联网 2602</p>
-    </div>
-  </div>
-
-  <div class="linkbox">
-    <div class="row"><div class="k">项目主页</div><div class="v"><span class="mono">https://github.com/WA295/steel-defect-detection-showcase</span><br>
-      <span style="color:#666">公开仓库：源码、ONNX 模型（可直接运行）、全部图表、演示视频</span></div></div>
-    <div class="row"><div class="k">演示视频</div><div class="v">随本次报名表单提交，56 秒：命令行启动 → 六类检测 → 报表导出 → 数据与证书</div></div>
-    <div class="row"><div class="k">获奖证书</div><div class="v">东北大学第十八届大学生科普节 · “智启·锻造”科创实践双轨竞赛　校级一等奖　CY2026462734</div></div>
-  </div>
-
-  <div class="foot">
-    <span>东北大学 · 计算机科学与工程学院</span>
-    <span>2026 年 12 月</span>
-  </div>
+  <div class="foot"><span>东北大学 · 计算机科学与工程学院</span><span>1</span></div>
 </div>
 
-<!-- ============ 第 2 页 ============ -->
+<!-- ========== 第 2 页 ========== -->
 <div class="page">
-  <h1 style="font-size:14pt; margin-top:0;">系统结构与实验证据</h1>
-  <div class="cap" style="margin-top:1.6mm; font-size:7.8pt;">架构、流程与性能图表均来自项目留档，图表由原始 results.csv 生成。</div>
+  <h2 style="margin-top:0;">二、技术方案</h2>
 
-  <div style="display:flex; gap:6mm; margin-top:4.5mm;">
-    <div style="width:46%">
-      <img class="fig" src="figures/03_architecture.png" style="height:86mm; object-fit:contain; width:100%; background:#fff;">
-      <div class="cap"><b>图 1　系统架构</b>　相机 → 边缘工控机（YOLOv8n → ONNX Runtime，INT8 / FP32）→ PySide6 上位机 → MES。</div>
-    </div>
-    <div style="width:54%">
-      <img class="fig" src="figures/05_warning_flow.png" style="height:86mm; object-fit:contain; width:100%; background:#fff;">
-      <div class="cap"><b>图 2　分级预警流程</b>　危险度 × 面积占比定级；滑窗统计同类频次，高危单帧立即报警。</div>
-    </div>
+  <h3>2.1　系统结构</h3>
+  <p>系统分为四层：感知层由产线工业相机采集带钢表面图像；检测层用 YOLOv8n 完成缺陷的定位与分类；边缘部署层将模型导出为 ONNX 并做 INT8 量化，在工控机上以 ONNX Runtime 执行推理，同时完成分级与滑窗预警；展示层为 PySide6 编写的桌面程序，负责画面显示、统计汇总、预警日志与报表导出，并可向上位机与 MES 推送结果。</p>
+
+  <div style="display:flex; gap:6mm; justify-content:center;">
+    <figure style="width:47%; margin:2mm 0;">
+      <img src="figures/03_architecture.png" style="height:62mm;">
+      <figcaption>图 2　系统总体架构（四层）</figcaption>
+    </figure>
+    <figure style="width:47%; margin:2mm 0;">
+      <img src="figures/05_warning_flow.png" style="height:62mm;">
+      <figcaption>图 3　分级与预警流程</figcaption>
+    </figure>
   </div>
 
-  <img class="fig" src="figures/02_performance_deploy.png" style="width:66%; margin:5mm auto 0;">
-  <div class="cap" style="text-align:center;"><b>图 3　性能与部署</b>　a 训练曲线（v8n 最优 0.761）　b v8n / v8s 对比　c 六类混淆矩阵（夹杂 100%、斑块 98%、麻点 97%；龟裂 77%，20% 漏检）　d CPU 线程扩展：FP32 与 INT8 随线程数线性增长</div>
+  <h3>2.2　分级与预警规则</h3>
+  <p>缺陷等级由两个因子相乘得到：一类是缺陷类型的危险度（龟裂、夹杂为高，氧化铁皮、斑块为中，麻点、划痕为低），另一类是该缺陷在画面中的面积占比。乘积超过阈值即判为 Ⅰ 级，其余依次为 Ⅱ 级、Ⅲ 级与正常。</p>
+  <p>预警不采用单帧判定。系统维护最近 30 帧的滑动窗口，统计同类缺陷在窗口内出现的次数，超过 10 次才判为趋势异常；同一类别 5 秒内只报警一次，避免日志刷屏。高危缺陷（龟裂、夹杂）不受此限制，单帧检出即报警。规则设计参考了冶金机理，并对齐 GB/T 14977 与 GB/T 711 的相关表述。</p>
 
-  <div class="limit">
-    <h4>局限（已知，未掩盖）</h4>
-    <ul>
-      <li>只在 NEU-DET 公开数据集上验证，<strong>未在真实产线数据上做迁移</strong></li>
-      <li>龟裂类缺陷 mAP 仅 47.4%，类间相似、纹理微弱，是当前主要瓶颈</li>
-      <li>分级阈值是工程默认值，尚未经过冶金工艺校准</li>
-    </ul>
-  </div>
+  <h3>2.3　三个关键取舍</h3>
+  <p><b>推理出口统一为 ONNX。</b>训练阶段使用 PyTorch，部署阶段只依赖 ONNX Runtime CPU，使现场在没有显卡、没有 CUDA 环境的情况下也能运行。模型导出前后做逐框比对，保证训练与部署是同一个模型。</p>
+  <p><b>固定种子并做同口径对照。</b>数据按 8:2 分层划分，随机种子固定为 42。传统方法（HOG + GLCM + LBP + SVM）与深度模型使用同一份划分评估，避免因重新划分导致指标虚高。数据增强做了三组消融：关闭 74.05、默认 74.92、强化 71.25，说明该数据集上强化增强反而破坏纹理，最终采用默认配置。</p>
+  <p><b>分级看趋势而不看单帧。</b>单帧检测无法区分偶发噪声与真实缺陷聚集，因此引入时间维度统计，代价是报警存在约 1.5 秒滞后，这一滞后在产线可接受范围内。</p>
 
-  <div class="foot">
-    <span>带钢表面缺陷实时检测与预警系统</span>
-    <span>github.com/WA295/steel-defect-detection-showcase</span>
-  </div>
+  <div class="foot"><span>带钢表面缺陷实时检测与预警系统</span><span>2</span></div>
+</div>
+
+<!-- ========== 第 3 页 ========== -->
+<div class="page">
+  <h2 style="margin-top:0;">三、实验结果</h2>
+  <p>数据采用 NEU-DET 公开数据集，共 1800 张灰度图像，六类各 300 张，标注框 4189 个。按 8:2 分层划分为训练集 1440 张、验证集 360 张。模型经 INT8 量化后体积由 12.75 MB 降至 3.47 MB，外部同口径精度损失 1.31 个百分点。主要指标如下表。</p>
+
+  <table class="grid">
+    <tr><th style="width:40%">指标</th><th>数值</th></tr>
+    <tr><td>mAP50</td><td>75.99%</td></tr>
+    <tr><td>mAP50-95</td><td>42.44%</td></tr>
+    <tr><td>Precision / Recall / F1</td><td>71.86% / 70.50% / 71.17%</td></tr>
+    <tr><td>模型体积（FP32 → INT8）</td><td>12.75 MB → 3.47 MB，压缩 72.8%</td></tr>
+    <tr><td>CPU 推理速度</td><td>4 线程约 35 fps，8 线程约 54 fps</td></tr>
+    <tr><td>端到端速度（含解码、画框、界面）</td><td>22 fps</td></tr>
+    <tr><td>传统方法同口径对照</td><td>73.33%（HOG + GLCM + LBP + SVM）</td></tr>
+  </table>
+
+  <figure>
+    <img src="figures/02_performance_deploy.png" style="width:84mm;">
+    <figcaption>图 4　性能与部署。(a) 训练曲线；(b) 两模型 mAP 对比；(c) 六类混淆矩阵，夹杂 100%、斑块 98%、麻点 97%，龟裂 77% 并有 20% 漏检；(d) CPU 线程扩展曲线。</figcaption>
+  </figure>
+
+  <p>YOLOv8n 的 mAP50 达到 75.99%，高于规模更大的 YOLOv8s（72.98%）。在小样本条件下，大模型更容易过拟合，轻量化并非精度上的妥协。传统方法在同一划分上为 73.33%，且只能做整图分类，无法给出缺陷位置。</p>
+
+  <h2 style="margin-top:6mm;">四、局限与后续</h2>
+  <ul>
+    <li>目前只在 NEU-DET 公开数据集上验证，尚未在真实产线数据上做迁移。</li>
+    <li>龟裂类缺陷 mAP 仅 47.4%，类间相似、纹理微弱，是当前主要瓶颈。</li>
+    <li>分级阈值仍为工程默认值，未经冶金工艺校准。</li>
+    <li>剪枝减少 46.3% 参数但精度下降 4.57 分，已按预案回退；x86 上 INT8 量化未提速，两点均如实留档。</li>
+  </ul>
+
+  <p class="noindent" style="font-size:9pt; color:#555; margin-top:3mm;">项目主页（源码、模型、图表、演示视频）：<span class="mono">github.com/WA295/steel-defect-detection-showcase</span></p>
+
+  <div class="foot"><span>东北大学 · 计算机科学与工程学院</span><span>3</span></div>
 </div>
 
 </body>
