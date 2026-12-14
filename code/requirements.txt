@@ -1,0 +1,9 @@
+# 最简运行（不需要 PyTorch）：ONNX Runtime 后端
+onnxruntime>=1.16
+opencv-python>=4.8
+numpy<2
+PySide6>=6.5
+pillow>=10.0
+
+# 若要用 ultralytics 原生推理（含 .pt 权重回退），额外安装：
+# ultralytics>=8.1
